@@ -1,0 +1,11 @@
+[Unit]
+Description=Simulated App Data Generator
+After=network.target
+
+[Service]
+ExecStart=/bin/bash /usr/local/bin/data-generator.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
