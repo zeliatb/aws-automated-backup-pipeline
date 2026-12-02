@@ -25,7 +25,7 @@ This project implements an automated, secure cloud backup pipeline on AWS (`eu-w
 ## Core Pipeline Components
 
 ### 1. Continuous Log Generation (`systemd`)
-- Configured `scripts/data-generator.service` to run continuously on `private-server`, writing simulated application events to `/var/app/data/app.log`.
+- Configured `scripts/data-generator.service` to execute `scripts/data-generator.sh` continuously on `private-server`, writing simulated application events to `/var/app/data/app.log`.
 
 ### 2. Automated Archiving & S3 Upload (`cron` + Bash)
 - Scheduled `scripts/backup.sh` via root `crontab` to package `/var/app/data/app.log` into timestamped `.tar.gz` archives and upload them to `s3://backup-pipeline-storage` via the AWS CLI.
