@@ -6,7 +6,7 @@
 This project implements an automated, secure cloud backup pipeline on AWS (`eu-west-1`). An isolated private EC2 instance generates continuous application logs via `systemd`, compresses and archives them on a `cron` schedule to Amazon S3 over a private **VPC S3 Gateway Endpoint** (with zero public internet traversal), and triggers an event-driven **AWS Lambda** function that logs every backup event to **Amazon DynamoDB** for immutable auditing.
 
 ## Architecture
-![Architecture Diagram](diagrams/architecture.png)
+![Architecture Diagram](diagrams/architecture.jpg)
 
 ### Network & Infrastructure Configuration (`eu-west-1`)
 
